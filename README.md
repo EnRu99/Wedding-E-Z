@@ -78,15 +78,11 @@ and the button lets the guest start the music. Settings are in `WEDDING.music`
 
 ## Publishing with GitHub Pages
 
-The repository is ready. `.github/workflows/pages.yml` publishes only
-`index.html` and `assets/` (never `source_material/`), and `.nojekyll` makes
-GitHub serve the files unchanged. The page has `noindex`, so search engines
-leave it alone.
+The invitation was online at https://enru99.github.io/Wedding-E-Z/ until
+after the wedding and has since been taken offline: `.github/workflows/pages.yml`
+now publishes an empty site, so that address only shows GitHub's 404 page.
+The invitation itself is still complete in this repository.
 
-GitHub Pages is switched on (Source: GitHub Actions), and every push to the
-branch updates the site automatically. The workflow can also be started by hand
-under **Actions → Publish invitation → Run workflow**.
-
-The invitation is live at **https://enru99.github.io/Wedding-E-Z/**. The link
-preview image in `index.html` (`og:image`) points to that address; if the site
-ends up somewhere else, update the two `og:` URLs.
+To publish it again, change the "Collect the site files" step in the workflow
+back to copying `index.html`, `.nojekyll` and `assets/`, and push (or run
+**Actions → Publish invitation → Run workflow**).

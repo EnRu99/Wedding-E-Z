@@ -1,7 +1,7 @@
-# Publishes the invitation to GitHub Pages.
-# Only the site itself is deployed (index.html + assets/), never source_material/.
-# Until Pages is switched on (Settings → Pages → Source: "GitHub Actions"),
-# pushes skip this job quietly; after that, every push to the branch updates the site.
+# The invitation was taken offline after the wedding: this workflow now publishes
+# an empty site, so the old link only shows GitHub's "404" page.
+# To publish the invitation again, change the "Collect the site files" step back to:
+#   cp index.html .nojekyll _site/ && cp -r assets _site/
 name: Publish invitation
 
 on:
@@ -27,11 +27,10 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - name: Collect the site files
+      - name: Collect the site files (none, the invitation is offline)
         run: |
           mkdir _site
-          cp index.html .nojekyll _site/
-          cp -r assets _site/
+          cp .nojekyll _site/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
